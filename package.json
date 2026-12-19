@@ -1,0 +1,16 @@
+{
+  "name": "trashlit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone dual-layer urban waste and waterway trash hotspot platform and engine for Hyderabad",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "audit:engine": "node tests/engine_audit.js",
+    "audit:data": "python3 tests/test_data_kit.py",
+    "audit": "node tests/engine_audit.js && python3 tests/test_data_kit.py",
+    "serve": "python3 -m http.server 4173"
+  }
+}

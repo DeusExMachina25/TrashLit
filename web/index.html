@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrashLit — Hyderabad Dual-Layer Waste &amp; Waterway Platform</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f59e0b'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23081018'%3ETL%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TL</div>
+        <div>
+          <h1>TrashLit</h1>
+          <p class="subtitle">Hyderabad Dual-Layer Waste &amp; Waterway Platform</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="pill pill-neutral">Zero Synthetic Data · Local Scaffold</span>
+        <span id="engineStatus" class="pill pill-pending">Engine check pending…</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Layer Controls">
+        <section class="domain-card domain-land">
+          <div class="domain-head">
+            <h2>Land-Side MSW &amp; GVPs</h2>
+            <code class="domain-tag">land_msw</code>
+          </div>
+          <p class="domain-desc">
+            Street-level Garbage Vulnerable Points, former community bin sites, and transfer/collection infrastructure.
+          </p>
+          <div class="layer-list">
+            <label class="layer-toggle">
+              <input type="checkbox" data-domain="land_msw" data-tier="observed" checked />
+              <span class="layer-label">Observed GVPs</span>
+              <span class="layer-count" id="count-land_msw-observed">0 loaded</span>
+            </label>
+            <label class="layer-toggle">
+              <input type="checkbox" data-domain="land_msw" data-tier="infrastructure" checked />
+              <span class="layer-label">Dated GHMC Infrastructure</span>
+              <span class="layer-count" id="count-land_msw-infrastructure">0 loaded</span>
+            </label>
+            <label class="layer-toggle">
+              <input type="checkbox" data-domain="land_msw" data-tier="modelled_risk" />
+              <span class="layer-label">Modelled Susceptibility (Sensitivity Range)</span>
+              <span class="layer-count" id="count-land_msw-modelled_risk">0 loaded</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="domain-card domain-waterway">
+          <div class="domain-head">
+            <h2>Waterway &amp; Nala Trash</h2>
+            <code class="domain-tag">waterway_nala</code>
+          </div>
+          <p class="domain-desc">
+            Open nalas, culverts, lake inlets, bankside debris accumulation, and interception assets.
+          </p>
+          <div class="layer-list">
+            <label class="layer-toggle">
+              <input type="checkbox" data-domain="waterway_nala" data-tier="observed" checked />
+              <span class="layer-label">Observed Nala / Inlet Hotspots</span>
+              <span class="layer-count" id="count-waterway_nala-observed">0 loaded</span>
+            </label>
+            <label class="layer-toggle">
+              <input type="checkbox" data-domain="waterway_nala" data-tier="infrastructure" checked />
+              <span class="layer-label">Waterway / Interception Assets</span>
+              <span class="layer-count" id="count-waterway_nala-infrastructure">0 loaded</span>
+            </label>
+            <label class="layer-toggle">
+              <input type="checkbox" data-domain="waterway_nala" data-tier="modelled_risk" />
+              <span class="layer-label">Modelled Accumulation Risk (Sensitivity Range)</span>
+              <span class="layer-count" id="count-waterway_nala-modelled_risk">0 loaded</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="domain-card domain-context">
+          <div class="domain-head">
+            <h2>Non-Map Context Slot</h2>
+            <code class="domain-tag">context_benchmark</code>
+          </div>
+          <p class="domain-desc">
+            National and city benchmarks stay strictly off the hotspot map. Every metric must verify primary provenance and label projection years as projections.
+          </p>
+          <div class="context-empty" id="contextSlot">
+            0 benchmark cards loaded (awaiting provenance-verified World Bank / local reports).
+          </div>
+        </section>
+
+        <section class="sidebar-summary">
+          <h3>Active Layer Selection</h3>
+          <p id="activeLayersSummary">Loading…</p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="panel map-stage">
+          <div class="panel-header">
+            <div>
+              <h2>Hyderabad Hotspot Workspace</h2>
+              <p class="muted">Standalone dual-layer staging area · No country borders · Bounding box 17.15–17.65° N, 78.15–78.75° E</p>
+            </div>
+            <span class="pill pill-outline" id="bundleCountPill">0 spatial records</span>
+          </div>
+
+          <div class="empty-map-box">
+            <div class="empty-map-badge">Honest Empty State</div>
+            <h3>No verified Hyderabad dataset downloaded yet</h3>
+            <p>
+              TrashLit never plots synthetic hotspots or substitutes country-level statistics, out-of-region images, or routing demos as Hyderabad locations.
+              Once real Hyderabad datasets are approved and downloaded, validated <code>land_msw</code> and <code>waterway_nala</code> layers will appear here.
+            </p>
+          </div>
+
+          <div class="validator-box">
+            <div class="validator-head">
+              <div>
+                <h3>Local GeoJSON Validator &amp; Staging Preview</h3>
+                <p class="muted">
+                  Checks a local <code>.geojson</code> / <code>.json</code> file in your browser using <code>engine/src/index.js</code>. Nothing leaves your machine.
+                </p>
+              </div>
+              <label class="file-btn" for="geojsonInput">Validate local GeoJSON</label>
+              <input id="geojsonInput" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden />
+            </div>
+            <div id="validationOutput" class="validation-output muted">
+              No file inspected yet. Expected properties: <code>id</code>, <code>domain</code> (<code>land_msw</code> | <code>waterway_nala</code>), <code>evidence_tier</code> (<code>observed</code> | <code>infrastructure</code> | <code>modelled_risk</code>), plus tier provenance fields.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Audited Data Sources &amp; Provenance Registry</h2>
+              <p class="muted">Loaded directly from <code>data/manifests/sources_registry.json</code>. Zero datasets downloaded.</p>
+            </div>
+            <span class="pill pill-outline" id="sourcesCountPill">Loading…</span>
+          </div>
+
+          <div id="sourcesError" class="error-banner" hidden></div>
+
+          <div class="table-wrap">
+            <table class="sources-table">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Scope</th>
+                  <th>Hotspot Fit</th>
+                  <th>Allowed Layer</th>
+                  <th>Licence Status</th>
+                  <th>Downloaded</th>
+                  <th>Notes &amp; References</th>
+                </tr>
+              </thead>
+              <tbody id="sourcesTableBody">
+                <tr>
+                  <td colspan="7" class="muted">Loading provenance registry…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <p>
+        <strong>Uncertainty note:</strong> All modelled score bands in TrashLit are <strong>sensitivity ranges</strong> reflecting driver and missing-data uncertainty, not statistical confidence intervals.
+      </p>
+      <p>
+        Standalone platform &amp; engine — completely isolated from Floodlit and WaterHazard. Zero third-party datasets bundled.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

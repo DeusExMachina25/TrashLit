@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-19",
+  "sources": [
+    {
+      "id": "worldbank_data360_csv",
+      "name": "World Bank Data360 API and attached CSV",
+      "category": "audited_external",
+      "urls": [
+        "https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0039597/what-a-waste-global-database",
+        "https://github.com/worldbank/open-api-specs"
+      ],
+      "scope": "national",
+      "hyderabad_hotspot_fit": "not_suitable",
+      "allowed_layer": "context_benchmark",
+      "supports": "National waste benchmarks and context",
+      "licence_status": "needs_per_metric_provenance_check",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Country-level India records only — no Hyderabad records or map points. May support a clearly labelled national context card only after checking missing source details on India rows and labelling projection years as projections."
+    },
+    {
+      "id": "dwsd_west_bengal",
+      "name": "DWSD paper and dataset (West Bengal)",
+      "category": "audited_external",
+      "urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11848783/",
+        "https://data.mendeley.com/datasets/gr99ny6b8p.1"
+      ],
+      "scope": "other_region",
+      "hyderabad_hotspot_fit": "not_suitable",
+      "allowed_layer": "none_future_cv",
+      "supports": "Waste-image segmentation research",
+      "licence_status": "unverified_check_mendeley_record",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Annotated waste images from West Bengal, not Hyderabad locations or reports. Candidate reference for a future CV prototype only; check Mendeley Data record licence before reusing files."
+    },
+    {
+      "id": "recycleye_wastenet",
+      "name": "Recycleye WasteNet",
+      "category": "audited_external",
+      "urls": [
+        "https://recycleye.com/wastenet/"
+      ],
+      "scope": "industrial_mrf",
+      "hyderabad_hotspot_fit": "not_suitable",
+      "allowed_layer": "none_rejected",
+      "supports": "Industrial waste-sorting computer vision",
+      "licence_status": "no_public_download_or_licence",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Describes MRF industrial sorting images without a public download or reuse licence. Not a source of hotspot locations. Use requires access and permission from Recycleye."
+    },
+    {
+      "id": "esri_waste_collection_solver",
+      "name": "Esri waste collection solver article",
+      "category": "audited_external",
+      "urls": [
+        "https://www.esri.in/en-in/newsroom/blog/arcgis-waste-collection-solver-india",
+        "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/waste-collection-analysis-layer.html"
+      ],
+      "scope": "methodology_only",
+      "hyderabad_hotspot_fit": "not_suitable",
+      "allowed_layer": "none_reference_only",
+      "supports": "Reference for possible future route planning",
+      "licence_status": "commercial_documentation_not_a_dataset",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Route-optimization example, not a dataset. Hyderabad use requires local collection stops, roads, depots, vehicle details, service constraints, and Esri licensing/service access. Fleet-travel savings claim is not a Hyderabad result."
+    },
+    {
+      "id": "worldbank_what_a_waste_city_level",
+      "name": "World Bank What a Waste city-level dataset",
+      "category": "candidate_hyderabad",
+      "urls": [
+        "https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0039597/what-a-waste-global-database"
+      ],
+      "scope": "city_check_needed",
+      "hyderabad_hotspot_fit": "needs_verification",
+      "allowed_layer": "context_benchmark",
+      "supports": "Potential city-level waste generation/composition benchmark",
+      "licence_status": "needs_verification",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Separate city-level dataset in the World Bank catalog. Check whether Hyderabad is included, reporting year, and primary source before deciding whether it helps."
+    },
+    {
+      "id": "hyderabad_urban_observatory_swm_2018",
+      "name": "Hyderabad Urban Observatory — GHMC SWM Transfer Stations & Dumper Bins (Sept 2018)",
+      "category": "candidate_hyderabad",
+      "urls": [
+        "https://hyderabad.urbanobservatory.in/data/"
+      ],
+      "scope": "hyderabad_city",
+      "hyderabad_hotspot_fit": "infrastructure_only",
+      "allowed_layer": "infrastructure",
+      "supports": "Dated GHMC transfer station and former/historical dumper bin locations",
+      "licence_status": "needs_verification",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Snapshot reflects September 2018; must be labelled as historical infrastructure (not live observed GVPs). Verify licence and download format before fetching."
+    },
+    {
+      "id": "osm_hyderabad_extract",
+      "name": "OpenStreetMap Hyderabad extract",
+      "category": "candidate_hyderabad",
+      "urls": [
+        "https://www.openstreetmap.org/copyright"
+      ],
+      "scope": "hyderabad_city",
+      "hyderabad_hotspot_fit": "infrastructure_and_context",
+      "allowed_layer": "infrastructure",
+      "supports": "Roads, markets, waste facilities, nalas/waterways, and lake geometry (no country borders)",
+      "licence_status": "ODbL",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Requires attribution: © OpenStreetMap contributors. Awaiting owner approval before downloading an extract."
+    },
+    {
+      "id": "ghmc_gvp_list",
+      "name": "GHMC Garbage Vulnerable Points (GVP) list / field audits",
+      "category": "candidate_hyderabad",
+      "urls": [],
+      "scope": "hyderabad_city",
+      "hyderabad_hotspot_fit": "primary_target",
+      "allowed_layer": "observed",
+      "supports": "Observed land-side GVP hotspot locations",
+      "licence_status": "not_yet_obtained",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Primary evidence needed for observed land_msw hotspots. Intake validator ready in engine/src/schema.js and data/scripts/validate_geojson.py."
+    },
+    {
+      "id": "epic_india_jawahar_nagar_2026",
+      "name": "EPIC India / TERI / GHMC — True Cost of MSW Processing (Jawahar Nagar, Dec 2026)",
+      "category": "candidate_hyderabad",
+      "urls": [
+        "https://epic.uchicago.in/wp-content/uploads/2026/12/True-cost-of-MCW-1.pdf"
+      ],
+      "scope": "hyderabad_city",
+      "hyderabad_hotspot_fit": "context_only",
+      "allowed_layer": "context_benchmark",
+      "supports": "City-level MSW processing cost and methane context",
+      "licence_status": "needs_citation_check",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Published study framing processing economics at Jawahar Nagar; not a source of hotspot coordinates."
+    },
+    {
+      "id": "asci_hyderabad_gvp_2023",
+      "name": "ASCI Hyderabad GVP Survey (Feb 2023)",
+      "category": "candidate_hyderabad",
+      "urls": [],
+      "scope": "hyderabad_city",
+      "hyderabad_hotspot_fit": "driver_reference_only",
+      "allowed_layer": "none_reference_only",
+      "supports": "Published Hyderabad GVP driver categories (former bin sites, street sweeping, collection timing)",
+      "licence_status": "needs_primary_source_check",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Used conceptually to name land_msw driver categories; obtain primary document before quoting exact percentages in the UI."
+    },
+    {
+      "id": "iiith_sangareddy_gvp_cv_2025",
+      "name": "IIIT-H / United Way Hyderabad — GVP Monitoring using IoT and CV (Nov 2025)",
+      "category": "candidate_hyderabad",
+      "urls": [
+        "https://arxiv.org/pdf/2511.07325"
+      ],
+      "scope": "other_region",
+      "hyderabad_hotspot_fit": "not_suitable",
+      "allowed_layer": "none_future_cv",
+      "supports": "Future Phase 3 street-level GVP computer-vision reference",
+      "licence_status": "preprint_verify_dataset_terms",
+      "downloaded": false,
+      "approval_required": true,
+      "local_path": null,
+      "notes": "Data collected in Sangareddy district, Telangana — closer to local street scenes than DWSD/WasteNet, but not Hyderabad hotspot map points."
+    }
+  ]
+}
