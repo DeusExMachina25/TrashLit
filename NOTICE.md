@@ -1,8 +1,15 @@
 # Notice — Data Sources & Licences
 
-**Current status (2026-12-19):** **Zero third-party datasets are downloaded or bundled in this repository.** TrashLit ships only its standalone engine, validation scripts, documentation, and empty web shell.
+**Current status (2026-12-25):** **Zero third-party waste/hotspot datasets are downloaded or bundled in this repository.** The web UI streams live Hyderabad map tiles directly in the browser (listed below) and plots zero synthetic hotspots.
 
 Every source downloaded in the future must be recorded here with its exact URL, snapshot date, reuse licence, attribution requirement, and owner approval date.
+
+## Live basemap tiles (streamed in browser only — not bundled/downloaded)
+
+| Source | URL(s) | Licence / attribution | Downloaded? | Notes |
+|---|---|---|---|---|
+| OpenStreetMap Standard raster tiles | https://tile.openstreetmap.org/ · https://operations.osmfoundation.org/policies/tiles/ | ODbL · `© OpenStreetMap contributors` | No | Powers both `Street` and CSS-inverted `Dark` modes with zero API keys; viewport clamped to Hyderabad Metro (no country borders). |
+| OpenTopoMap terrain & contour tiles | https://opentopomap.org/about · https://www.openstreetmap.org/copyright | CC BY-SA 3.0 (OpenTopoMap) / ODbL (OpenStreetMap data) · `© OpenStreetMap contributors · © OpenTopoMap (CC-BY-SA)` | No | Optional `Topo` basemap toggle streamed live in the browser (`z11–z17`, clamped to Hyderabad Metro). |
 
 ## Evaluated external sources (NOT downloaded; NOT used as Hyderabad hotspot layers)
 

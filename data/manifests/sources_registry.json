@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-25",
   "sources": [
     {
       "id": "worldbank_data360_csv",
@@ -187,6 +187,42 @@
       "approval_required": true,
       "local_path": null,
       "notes": "Data collected in Sangareddy district, Telangana — closer to local street scenes than DWSD/WasteNet, but not Hyderabad hotspot map points."
+    },
+    {
+      "id": "osm_standard_tiles",
+      "name": "OpenStreetMap Standard Raster Tiles",
+      "category": "basemap_tiles",
+      "urls": [
+        "https://tile.openstreetmap.org/",
+        "https://operations.osmfoundation.org/policies/tiles/"
+      ],
+      "scope": "basemap_only",
+      "hyderabad_hotspot_fit": "basemap_only",
+      "allowed_layer": "basemap_tiles",
+      "supports": "Interactive Hyderabad street & lake basemap (Street and CSS-inverted Dark modes)",
+      "licence_status": "ODbL",
+      "downloaded": false,
+      "approval_required": false,
+      "local_path": null,
+      "notes": "Streamed live in the browser at view time only (not stored in data/). Powers both the Street and Dark basemap modes with zero API keys by sharing the same ODbL tile cache. Requires attribution: © OpenStreetMap contributors. Viewport clamped to Hyderabad Metro (no country borders)."
+    },
+    {
+      "id": "opentopomap_tiles",
+      "name": "OpenTopoMap Terrain & Contour Tiles",
+      "category": "basemap_tiles",
+      "urls": [
+        "https://opentopomap.org/about",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      "scope": "basemap_only",
+      "hyderabad_hotspot_fit": "basemap_only",
+      "allowed_layer": "basemap_tiles",
+      "supports": "Optional Hyderabad terrain, contour, and lake basemap streamed live in browser",
+      "licence_status": "CC BY-SA 3.0 (OpenTopoMap) / ODbL (OpenStreetMap data)",
+      "downloaded": false,
+      "approval_required": false,
+      "local_path": null,
+      "notes": "Streamed live in the browser at view time only (not stored in data/). Clamped to Hyderabad Metro (z11–z17 tiles, no country borders)."
     }
   ]
 }

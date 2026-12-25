@@ -62,6 +62,25 @@ def main() -> int:
         )
         assert validate_manifest(bad_manifest, repo_root=tmp), "expected bad_manifest to fail"
 
+        bad_basemap = tmp / "bad_basemap.json"
+        bad_basemap.write_text(
+            json.dumps({
+                "sources": [{
+                    "id": "bad_tiles",
+                    "name": "Bad basemap entry",
+                    "urls": [],
+                    "scope": "basemap_only",
+                    "hyderabad_hotspot_fit": "basemap_only",
+                    "allowed_layer": "observed",
+                    "licence_status": "ODbL",
+                    "downloaded": False,
+                    "notes": "Basemap tiles must not populate observed hotspots",
+                }]
+            }),
+            encoding="utf-8",
+        )
+        assert validate_manifest(bad_basemap, repo_root=tmp), "expected bad_basemap to fail"
+
         # Missing local file when downloaded=true must fail.
         missing_dl = tmp / "missing_dl.json"
         missing_dl.write_text(

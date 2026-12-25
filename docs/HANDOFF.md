@@ -2,10 +2,10 @@
 
 Living status document so any agent (Claude Code, Codex, Antigravity) or the owner can pick up immediately.
 
-## Current state (2026-12-19)
-- **Branch:** `antigravity/scaffold-platform` (pushed to `origin` on `DeusExMachina25/TrashLit` for Codex review and CI verification; `main` has not been created yet since the repo started empty).
-- **Version:** `v0.1.0` standalone MVP scaffold.
-- **Data downloaded:** **None.** Zero synthetic Hyderabad hotspots exist anywhere in `data/` or `web/`.
+## Current state (2026-12-25)
+- **Branch:** `antigravity/scaffold-platform` (default branch on `DeusExMachina25/TrashLit`; `main` not created yet).
+- **Version:** `v0.1.0` standalone MVP with full-viewport interactive Hyderabad slippy map (`web/map.js`), floating editorial light/dark glass HUD, drag-and-drop GeoJSON validation, and slide-over provenance drawer.
+- **Data downloaded:** **None.** Basemap tiles stream live from OpenStreetMap (`Street` and CSS-inverted `Dark`) and OpenTopoMap (`Topo`) with zero API keys, strictly clamped to Hyderabad Metro (`z11–z18`, no country borders). Zero synthetic Hyderabad hotspots exist anywhere in `data/` or `web/`.
 - **Isolation:** Completely separate from `Floodlit` and `WaterHazard` (`Floodlit` untouched).
 
 ## Who is working on what
@@ -13,7 +13,7 @@ Every agent adds a row before starting and removes it when the PR merges or clos
 
 | Agent | Branch / PR | Files | Started |
 |---|---|---|---|
-| Antigravity | `antigravity/scaffold-platform` (pushed to `origin`, awaiting review) | Initial standalone scaffold (`engine/`, `data/`, `web/`, `tests/`, `docs/`, CI) | 2026-12-19 |
+| Antigravity | `antigravity/scaffold-platform` | Standalone scaffold + map-first Hyderabad UI (`web/map.js`, `web/index.html`, `web/styles.css`, `web/app.js`, registry/docs) | 2026-12-19 |
 
 ## How to run
 Requires Node.js 22+ and Python 3.12+ (zero external installs):

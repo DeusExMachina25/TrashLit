@@ -2,6 +2,15 @@
 
 All notable changes to TrashLit. Newest first.
 
+## 2026-12-25: Map-first Hyderabad UI & slippy map engine (branch `antigravity/scaffold-platform`)
+
+### Added
+- **Zero-dependency slippy map engine (`web/map.js`):** Standard Web Mercator (`EPSG:3857`) high-DPI canvas map clamped to Hyderabad Metro (`z11–z18`, `17.15–17.65° N, 78.15–78.75° E`, no country borders) with keyless `Street` (OSM), `Dark` (CSS-inverted OSM sharing tile cache), and `Topo` (OpenTopoMap `z11–z17`) basemap switching, cursor-anchored wheel zoom, drag/pinch pan, parent-tile fallback cache, camera bookmarks, dynamic metric scale bar, live coordinate telemetry, dual-layer GeoJSON overlay rendering, and hit-test selection.
+- **Provenance tracking for basemaps:** Added `osm_standard_tiles` and `opentopomap_tiles` to `data/manifests/sources_registry.json` and `NOTICE.md` (streamed live in browser, not downloaded). Updated `data/scripts/validate_manifest.py` and `tests/test_data_kit.py` so `basemap_only` sources cannot populate hotspot layers.
+
+### Changed
+- **Editorial map-first UI (`web/index.html`, `web/styles.css`, `web/app.js`):** Replaced the box-heavy empty form screen with a full-viewport (`100vw × 100vh`) live map, light/dark glassmorphic HUD, collapsible `land_msw` / `waterway_nala` layer switches, drag-and-drop local GeoJSON validator, feature inspection popover (with sensitivity-range bar), and slide-over provenance drawer.
+
 ## 2026-12-19: Standalone MVP scaffold (branch `antigravity/scaffold-platform`)
 
 ### Added

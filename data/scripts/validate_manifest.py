@@ -24,6 +24,7 @@ NON_HOTSPOT_SCOPES = frozenset({
     "other_region",
     "industrial_mrf",
     "methodology_only",
+    "basemap_only",
 })
 
 SPATIAL_LAYERS = frozenset({
@@ -37,6 +38,7 @@ ALLOWED_LAYERS = frozenset({
     "infrastructure",
     "modelled_risk",
     "context_benchmark",
+    "basemap_tiles",
     "none_future_cv",
     "none_rejected",
     "none_reference_only",

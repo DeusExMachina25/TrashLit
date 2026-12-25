@@ -3,183 +3,286 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TrashLit — Hyderabad Dual-Layer Waste &amp; Waterway Platform</title>
+    <title>TrashLit — Hyderabad Waste &amp; Waterway Hotspot Map</title>
+    <meta
+      name="description"
+      content="Standalone interactive map of Hyderabad separating land-side municipal solid waste (GVPs) and waterway/nala trash with strict data provenance."
+    />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f59e0b'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23081018'%3ETL%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d97706'/%3E%3Cstop offset='1' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3ETL%3C/text%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">TL</div>
-        <div>
-          <h1>TrashLit</h1>
-          <p class="subtitle">Hyderabad Dual-Layer Waste &amp; Waterway Platform</p>
+    <div id="app" class="app" data-theme="light">
+      <!-- Full-viewport interactive Hyderabad map -->
+      <div class="map-viewport" id="mapViewport">
+        <canvas id="mapCanvas" aria-label="Interactive map of Hyderabad"></canvas>
+
+        <!-- Drag-and-drop overlay -->
+        <div id="dropOverlay" class="drop-overlay" hidden>
+          <div class="drop-overlay-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <p class="drop-title">Drop GeoJSON to validate &amp; plot on map</p>
+            <p class="drop-sub">Checked locally in your browser via TrashLit engine · Nothing uploaded</p>
+          </div>
         </div>
       </div>
-      <div class="header-badges">
-        <span class="pill pill-neutral">Zero Synthetic Data · Local Scaffold</span>
-        <span id="engineStatus" class="pill pill-pending">Engine check pending…</span>
-      </div>
-    </header>
 
-    <div class="layout">
-      <aside class="sidebar" aria-label="Layer Controls">
-        <section class="domain-card domain-land">
-          <div class="domain-head">
-            <h2>Land-Side MSW &amp; GVPs</h2>
-            <code class="domain-tag">land_msw</code>
+      <!-- Top-left brand pill + Hyderabad area jumper -->
+      <header class="brand-bar glass">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">TL</div>
+          <div class="brand-copy">
+            <h1>TrashLit</h1>
+            <span class="brand-city">Hyderabad</span>
           </div>
-          <p class="domain-desc">
-            Street-level Garbage Vulnerable Points, former community bin sites, and transfer/collection infrastructure.
-          </p>
-          <div class="layer-list">
-            <label class="layer-toggle">
-              <input type="checkbox" data-domain="land_msw" data-tier="observed" checked />
-              <span class="layer-label">Observed GVPs</span>
-              <span class="layer-count" id="count-land_msw-observed">0 loaded</span>
-            </label>
-            <label class="layer-toggle">
-              <input type="checkbox" data-domain="land_msw" data-tier="infrastructure" checked />
-              <span class="layer-label">Dated GHMC Infrastructure</span>
-              <span class="layer-count" id="count-land_msw-infrastructure">0 loaded</span>
-            </label>
-            <label class="layer-toggle">
-              <input type="checkbox" data-domain="land_msw" data-tier="modelled_risk" />
-              <span class="layer-label">Modelled Susceptibility (Sensitivity Range)</span>
-              <span class="layer-count" id="count-land_msw-modelled_risk">0 loaded</span>
-            </label>
-          </div>
-        </section>
+        </div>
+        <div class="divider-v" aria-hidden="true"></div>
+        <label class="sr-only" for="areaJump">Jump to Hyderabad area</label>
+        <select id="areaJump" class="area-select" aria-label="Jump to Hyderabad area"></select>
+      </header>
 
-        <section class="domain-card domain-waterway">
-          <div class="domain-head">
-            <h2>Waterway &amp; Nala Trash</h2>
-            <code class="domain-tag">waterway_nala</code>
-          </div>
-          <p class="domain-desc">
-            Open nalas, culverts, lake inlets, bankside debris accumulation, and interception assets.
-          </p>
-          <div class="layer-list">
-            <label class="layer-toggle">
-              <input type="checkbox" data-domain="waterway_nala" data-tier="observed" checked />
-              <span class="layer-label">Observed Nala / Inlet Hotspots</span>
-              <span class="layer-count" id="count-waterway_nala-observed">0 loaded</span>
-            </label>
-            <label class="layer-toggle">
-              <input type="checkbox" data-domain="waterway_nala" data-tier="infrastructure" checked />
-              <span class="layer-label">Waterway / Interception Assets</span>
-              <span class="layer-count" id="count-waterway_nala-infrastructure">0 loaded</span>
-            </label>
-            <label class="layer-toggle">
-              <input type="checkbox" data-domain="waterway_nala" data-tier="modelled_risk" />
-              <span class="layer-label">Modelled Accumulation Risk (Sensitivity Range)</span>
-              <span class="layer-count" id="count-waterway_nala-modelled_risk">0 loaded</span>
-            </label>
-          </div>
-        </section>
+      <!-- Top-right floating toolbar -->
+      <nav class="top-controls" aria-label="Map tools">
+        <div class="segmented glass" role="group" aria-label="Basemap style">
+          <button type="button" class="seg-btn is-active" data-basemap="street">Street</button>
+          <button type="button" class="seg-btn" data-basemap="dark">Dark</button>
+          <button type="button" class="seg-btn" data-basemap="topo">Topo</button>
+        </div>
 
-        <section class="domain-card domain-context">
-          <div class="domain-head">
-            <h2>Non-Map Context Slot</h2>
-            <code class="domain-tag">context_benchmark</code>
-          </div>
-          <p class="domain-desc">
-            National and city benchmarks stay strictly off the hotspot map. Every metric must verify primary provenance and label projection years as projections.
-          </p>
-          <div class="context-empty" id="contextSlot">
-            0 benchmark cards loaded (awaiting provenance-verified World Bank / local reports).
-          </div>
-        </section>
+        <label class="hud-btn glass" for="geojsonInput">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Load GeoJSON</span>
+        </label>
+        <input id="geojsonInput" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden />
 
-        <section class="sidebar-summary">
-          <h3>Active Layer Selection</h3>
-          <p id="activeLayersSummary">Loading…</p>
-        </section>
+        <button type="button" id="openSourcesBtn" class="hud-btn glass" aria-expanded="false" aria-controls="sourcesDrawer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+          </svg>
+          <span id="sourcesBtnLabel">Sources</span>
+        </button>
+      </nav>
+
+      <!-- Left collapsible floating layer panel -->
+      <aside id="layerPanel" class="layer-panel glass" aria-label="Map layers">
+        <div class="panel-head">
+          <span class="panel-title">Layers</span>
+          <button
+            type="button"
+            id="toggleLayerPanelBtn"
+            class="icon-btn"
+            aria-label="Collapse layers panel"
+            aria-expanded="true"
+            title="Collapse layers panel"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="layerPanelBody" class="panel-body">
+          <!-- Domain 1: land_msw -->
+          <section class="layer-group" aria-labelledby="landGroupHeading">
+            <div class="group-head">
+              <span class="dot dot-land" aria-hidden="true"></span>
+              <h2 id="landGroupHeading">Land-Side MSW &amp; GVPs</h2>
+              <code class="group-code">land_msw</code>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <input type="checkbox" data-domain="land_msw" data-tier="observed" checked />
+                <span class="switch" aria-hidden="true"></span>
+                <span class="row-label">
+                  <span class="swatch swatch-circle swatch-land"></span>
+                  Observed GVPs
+                </span>
+                <span class="row-count" id="count-land_msw-observed">0</span>
+              </label>
+
+              <label class="toggle-row">
+                <input type="checkbox" data-domain="land_msw" data-tier="infrastructure" checked />
+                <span class="switch" aria-hidden="true"></span>
+                <span class="row-label">
+                  <span class="swatch swatch-diamond swatch-land"></span>
+                  GHMC Infrastructure
+                </span>
+                <span class="row-count" id="count-land_msw-infrastructure">0</span>
+              </label>
+
+              <label class="toggle-row">
+                <input type="checkbox" data-domain="land_msw" data-tier="modelled_risk" />
+                <span class="switch" aria-hidden="true"></span>
+                <span class="row-label">
+                  <span class="swatch swatch-dashed swatch-land"></span>
+                  Modelled Risk
+                </span>
+                <span class="row-count" id="count-land_msw-modelled_risk">0</span>
+              </label>
+            </div>
+          </section>
+
+          <hr class="hairline" />
+
+          <!-- Domain 2: waterway_nala -->
+          <section class="layer-group" aria-labelledby="waterGroupHeading">
+            <div class="group-head">
+              <span class="dot dot-water" aria-hidden="true"></span>
+              <h2 id="waterGroupHeading">Waterway &amp; Nala</h2>
+              <code class="group-code">waterway_nala</code>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <input type="checkbox" data-domain="waterway_nala" data-tier="observed" checked />
+                <span class="switch" aria-hidden="true"></span>
+                <span class="row-label">
+                  <span class="swatch swatch-ring swatch-water"></span>
+                  Observed Hotspots
+                </span>
+                <span class="row-count" id="count-waterway_nala-observed">0</span>
+              </label>
+
+              <label class="toggle-row">
+                <input type="checkbox" data-domain="waterway_nala" data-tier="infrastructure" checked />
+                <span class="switch" aria-hidden="true"></span>
+                <span class="row-label">
+                  <span class="swatch swatch-square swatch-water"></span>
+                  Interception Assets
+                </span>
+                <span class="row-count" id="count-waterway_nala-infrastructure">0</span>
+              </label>
+
+              <label class="toggle-row">
+                <input type="checkbox" data-domain="waterway_nala" data-tier="modelled_risk" />
+                <span class="switch" aria-hidden="true"></span>
+                <span class="row-label">
+                  <span class="swatch swatch-dashed swatch-water"></span>
+                  Accumulation Risk
+                </span>
+                <span class="row-count" id="count-waterway_nala-modelled_risk">0</span>
+              </label>
+            </div>
+          </section>
+
+          <hr class="hairline" />
+
+          <div class="panel-footer">
+            <div id="engineStatus" class="engine-line">Engine checking…</div>
+            <button type="button" id="openContextLink" class="text-link">
+              Context (<span id="contextCount">0</span>) ↗
+            </button>
+          </div>
+        </div>
       </aside>
 
-      <main class="workspace">
-        <section class="panel map-stage">
-          <div class="panel-header">
-            <div>
-              <h2>Hyderabad Hotspot Workspace</h2>
-              <p class="muted">Standalone dual-layer staging area · No country borders · Bounding box 17.15–17.65° N, 78.15–78.75° E</p>
-            </div>
-            <span class="pill pill-outline" id="bundleCountPill">0 spatial records</span>
-          </div>
+      <!-- Bottom-left minimal status / validation toast -->
+      <div id="mapStatusPill" class="status-pill glass" role="status" aria-live="polite">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText">Real data only · 0 layers loaded — drop a .geojson file on the map to inspect</span>
+        <button type="button" id="statusToggleBtn" class="status-action" hidden>Details</button>
+      </div>
+      <div id="statusDetails" class="status-details glass" hidden></div>
 
-          <div class="empty-map-box">
-            <div class="empty-map-badge">Honest Empty State</div>
-            <h3>No verified Hyderabad dataset downloaded yet</h3>
-            <p>
-              TrashLit never plots synthetic hotspots or substitutes country-level statistics, out-of-region images, or routing demos as Hyderabad locations.
-              Once real Hyderabad datasets are approved and downloaded, validated <code>land_msw</code> and <code>waterway_nala</code> layers will appear here.
-            </p>
-          </div>
+      <!-- Bottom-right zoom controls + live scale/coordinates/attribution -->
+      <div class="map-controls-br">
+        <div class="zoom-stack glass" role="group" aria-label="Map navigation">
+          <button type="button" id="zoomInBtn" class="zoom-btn" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" id="zoomOutBtn" class="zoom-btn" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" id="resetViewBtn" class="zoom-btn" aria-label="Reset Hyderabad view" title="Reset Hyderabad view">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="7" />
+              <circle cx="12" cy="12" r="2" />
+              <line x1="12" y1="2" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="22" y2="12" />
+            </svg>
+          </button>
+        </div>
 
-          <div class="validator-box">
-            <div class="validator-head">
-              <div>
-                <h3>Local GeoJSON Validator &amp; Staging Preview</h3>
-                <p class="muted">
-                  Checks a local <code>.geojson</code> / <code>.json</code> file in your browser using <code>engine/src/index.js</code>. Nothing leaves your machine.
-                </p>
-              </div>
-              <label class="file-btn" for="geojsonInput">Validate local GeoJSON</label>
-              <input id="geojsonInput" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden />
-            </div>
-            <div id="validationOutput" class="validation-output muted">
-              No file inspected yet. Expected properties: <code>id</code>, <code>domain</code> (<code>land_msw</code> | <code>waterway_nala</code>), <code>evidence_tier</code> (<code>observed</code> | <code>infrastructure</code> | <code>modelled_risk</code>), plus tier provenance fields.
-            </div>
+        <div class="telemetry glass" aria-label="Map scale and coordinates">
+          <div class="scale-wrap">
+            <span id="scaleLabel" class="scale-label">2 km</span>
+            <div id="scaleBar" class="scale-bar"></div>
           </div>
-        </section>
+          <span class="telemetry-sep" aria-hidden="true">·</span>
+          <span id="cursorCoords" class="coords">17.4065° N, 78.4772° E</span>
+          <span class="telemetry-sep" aria-hidden="true">·</span>
+          <span id="zoomReadout" class="zoom-readout">z12</span>
+          <span class="telemetry-sep" aria-hidden="true">·</span>
+          <span id="attributionText" class="attribution">© OpenStreetMap contributors</span>
+        </div>
+      </div>
 
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Audited Data Sources &amp; Provenance Registry</h2>
-              <p class="muted">Loaded directly from <code>data/manifests/sources_registry.json</code>. Zero datasets downloaded.</p>
-            </div>
-            <span class="pill pill-outline" id="sourcesCountPill">Loading…</span>
+      <!-- Feature inspection popover (shown only when a loaded GeoJSON feature is clicked) -->
+      <div id="featurePopover" class="feature-popover glass" hidden role="dialog" aria-label="Selected feature details">
+        <div class="popover-head">
+          <div class="popover-title-wrap">
+            <span id="popoverBadge" class="popover-badge">land_msw</span>
+            <h3 id="popoverTitle">Feature</h3>
           </div>
-
-          <div id="sourcesError" class="error-banner" hidden></div>
-
-          <div class="table-wrap">
-            <table class="sources-table">
-              <thead>
-                <tr>
-                  <th>Source</th>
-                  <th>Scope</th>
-                  <th>Hotspot Fit</th>
-                  <th>Allowed Layer</th>
-                  <th>Licence Status</th>
-                  <th>Downloaded</th>
-                  <th>Notes &amp; References</th>
-                </tr>
-              </thead>
-              <tbody id="sourcesTableBody">
-                <tr>
-                  <td colspan="7" class="muted">Loading provenance registry…</td>
-                </tr>
-              </tbody>
-            </table>
+          <button type="button" id="closePopoverBtn" class="icon-btn" aria-label="Close feature details">×</button>
+        </div>
+        <dl id="popoverFields" class="popover-fields"></dl>
+        <div id="popoverRangeWrap" class="range-wrap" hidden>
+          <div class="range-track">
+            <div id="rangeBand" class="range-band"></div>
+            <div id="rangeMid" class="range-mid"></div>
           </div>
-        </section>
-      </main>
+          <div class="range-labels">
+            <span id="rangeLow">0</span>
+            <span id="rangeMidText">50</span>
+            <span id="rangeHigh">100</span>
+          </div>
+          <p class="range-note">Sensitivity range, not a statistical confidence interval.</p>
+        </div>
+      </div>
+
+      <!-- Slide-over provenance & audit drawer -->
+      <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+      <aside id="sourcesDrawer" class="sources-drawer glass-drawer" aria-label="Data sources and provenance" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <h2>Data Sources &amp; Provenance</h2>
+            <p class="drawer-sub">Loaded from <code>data/manifests/sources_registry.json</code> · Zero hotspots downloaded</p>
+          </div>
+          <button type="button" id="closeSourcesBtn" class="icon-btn" aria-label="Close sources drawer">×</button>
+        </div>
+
+        <div class="drawer-tabs" role="tablist" aria-label="Source categories">
+          <button type="button" class="tab-btn is-active" data-tab="audited_external" role="tab" aria-selected="true">Audited (4)</button>
+          <button type="button" class="tab-btn" data-tab="candidate_hyderabad" role="tab" aria-selected="false">Candidates (7)</button>
+          <button type="button" class="tab-btn" data-tab="basemap_tiles" role="tab" aria-selected="false">Basemaps (2)</button>
+          <button type="button" class="tab-btn" data-tab="context_cards" role="tab" aria-selected="false">Context (0)</button>
+        </div>
+
+        <div id="sourcesDrawerError" class="drawer-error" hidden></div>
+        <div id="sourcesDrawerBody" class="drawer-body"></div>
+
+        <div class="drawer-foot">
+          <p>
+            <strong>Uncertainty note:</strong> Modelled score bands are <strong>sensitivity ranges</strong> reflecting driver and missing-data uncertainty, not statistical confidence intervals.
+          </p>
+          <p>Standalone platform &amp; engine — completely isolated from Floodlit and WaterHazard.</p>
+        </div>
+      </aside>
     </div>
-
-    <footer class="footer">
-      <p>
-        <strong>Uncertainty note:</strong> All modelled score bands in TrashLit are <strong>sensitivity ranges</strong> reflecting driver and missing-data uncertainty, not statistical confidence intervals.
-      </p>
-      <p>
-        Standalone platform &amp; engine — completely isolated from Floodlit and WaterHazard. Zero third-party datasets bundled.
-      </p>
-    </footer>
 
     <script type="module" src="./app.js"></script>
   </body>
